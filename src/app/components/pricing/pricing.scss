@@ -1,0 +1,153 @@
+@use '../../../styles/mixins' as m;
+
+.pricing {
+  background: var(--color-bg-alt);
+
+  &__label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--color-accent);
+    font-weight: 600;
+    display: block;
+    margin-bottom: var(--space-sm);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xl);
+    align-items: stretch;
+
+    @include m.tablet {
+      grid-template-columns: repeat(2, 1fr);
+
+      > :last-child {
+        grid-column: 1 / -1;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+    }
+
+    @include m.mobile {
+      grid-template-columns: 1fr;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+  }
+
+  &__card {
+    background: var(--color-surface);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl);
+    border: 1px solid var(--color-border-light);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition-base);
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    &.popular {
+      border-color: var(--color-accent);
+      box-shadow: var(--shadow-gold);
+      transform: scale(1.03);
+
+      &:hover {
+        transform: scale(1.03) translateY(-6px);
+      }
+    }
+
+    &-header {
+      margin-bottom: var(--space-xl);
+    }
+
+    &-price {
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-xl);
+      border-bottom: 1px solid var(--color-border-light);
+    }
+  }
+
+  &__ribbon {
+    position: absolute;
+    top: 20px;
+    right: -30px;
+    background: var(--gradient-gold);
+    color: var(--color-primary-dark);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 6px 40px;
+    transform: rotate(45deg);
+  }
+
+  &__plan-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: var(--space-xs);
+  }
+
+  &__plan-desc {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  &__amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--color-accent);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  &__period {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  &__features {
+    flex: 1;
+    margin-bottom: var(--space-xl);
+  }
+
+  &__feature {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-sm) 0;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+
+    svg {
+      flex-shrink: 0;
+      color: var(--color-accent);
+    }
+  }
+
+  &__cta {
+    @include m.button-outline;
+    width: 100%;
+    justify-content: center;
+
+    &.primary {
+      @include m.button-primary;
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}

@@ -1,0 +1,32 @@
+<section class="services section" id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="services__label">What We Offer</span>
+      <h2>Our Premium <span class="text-gold">Services</span></h2>
+      <p class="section-subtitle">
+        From bespoke suits to wedding dresses, we deliver perfection in every stitch.
+        Explore our comprehensive tailoring services.
+      </p>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="services__grid">
+      @for (service of services; track service.title; let i = $index) {
+        <div class="services__card reveal" [class]="'reveal-delay-' + (i + 1)">
+          <div class="services__card-icon">{{ service.icon }}</div>
+          <h3 class="services__card-title">{{ service.title }}</h3>
+          <p class="services__card-desc">{{ service.description }}</p>
+          <div class="services__card-footer">
+            <span class="services__card-price">{{ service.price }}</span>
+            <a class="services__card-link">
+              Learn More
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

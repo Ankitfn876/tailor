@@ -1,0 +1,72 @@
+<nav class="navbar" [class.scrolled]="isScrolled()" id="main-nav">
+  <div class="navbar__container">
+    <!-- Logo -->
+    <a class="navbar__logo" (click)="scrollTo('hero')" id="nav-logo">
+      <span class="navbar__logo-icon">✂</span>
+      <span class="navbar__logo-text">
+        <span class="navbar__brand">Royal Stitch</span>
+        <span class="navbar__tagline">Premium Tailoring</span>
+      </span>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <ul class="navbar__links">
+      @for (link of navLinks; track link.target) {
+        <li>
+          <a class="navbar__link" (click)="scrollTo(link.target)" [id]="'nav-' + link.target">
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <!-- Right Actions -->
+    <div class="navbar__actions">
+      <!-- Theme Toggle -->
+      <button class="navbar__theme-toggle" (click)="theme.toggle()" id="theme-toggle"
+        [attr.aria-label]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'">
+        @if (theme.isDark()) {
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        } @else {
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        }
+      </button>
+
+      <!-- Book CTA -->
+      <a class="navbar__cta" (click)="scrollTo('booking')" id="nav-book-btn">
+        Book Now
+      </a>
+
+      <!-- Mobile Toggle -->
+      <button class="navbar__hamburger" (click)="toggleMobileMenu()" id="mobile-menu-toggle"
+        [class.active]="isMobileMenuOpen()" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  @if (isMobileMenuOpen()) {
+    <div class="navbar__mobile-overlay" (click)="closeMobileMenu()"></div>
+    <div class="navbar__mobile-menu">
+      <ul class="navbar__mobile-links">
+        @for (link of navLinks; track link.target) {
+          <li>
+            <a class="navbar__mobile-link" (click)="scrollTo(link.target)">
+              {{ link.label }}
+            </a>
+          </li>
+        }
+      </ul>
+      <a class="btn-primary navbar__mobile-cta" (click)="scrollTo('booking')">
+        Book Appointment
+      </a>
+    </div>
+  }
+</nav>

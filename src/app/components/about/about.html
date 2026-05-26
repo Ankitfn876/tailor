@@ -1,0 +1,68 @@
+<section class="about section" id="about">
+  <div class="container">
+    <div class="about__grid">
+      <!-- Image Side -->
+      <div class="about__image-wrapper reveal">
+        <div class="about__image-frame">
+          <img src="images/about-tailor.png" alt="Master Tailor at Royal Stitch crafting a bespoke suit" class="about__image" />
+          <div class="about__experience-badge">
+            <span class="about__experience-number">25+</span>
+            <span class="about__experience-text">Years of<br/>Excellence</span>
+          </div>
+        </div>
+        <div class="about__image-accent"></div>
+      </div>
+
+      <!-- Text Side -->
+      <div class="about__content reveal reveal-delay-2">
+        <span class="about__label">About Us</span>
+        <h2 class="about__title">Crafting Perfection,<br/><span class="text-gold">Stitch by Stitch</span></h2>
+        <p class="about__desc">
+          At Royal Stitch, we believe every person deserves clothes that fit perfectly
+          and reflect their unique personality. With over 25 years of expertise in
+          premium tailoring, we have mastered the art of creating bespoke garments
+          that combine timeless elegance with modern sophistication.
+        </p>
+        <p class="about__desc">
+          Our skilled master tailors use only the finest fabrics and precision
+          techniques to ensure every stitch meets our exacting standards. From
+          traditional sherwanis to contemporary suits, from elegant blouses to
+          stunning wedding dresses — we craft it all with passion and perfection.
+        </p>
+
+        <div class="about__features">
+          <div class="about__feature">
+            <span class="about__feature-icon">✦</span>
+            <div>
+              <h4>Premium Fabrics</h4>
+              <p>Sourced from the finest mills worldwide</p>
+            </div>
+          </div>
+          <div class="about__feature">
+            <span class="about__feature-icon">✦</span>
+            <div>
+              <h4>Perfect Fitting</h4>
+              <p>Precision measurements for flawless fit</p>
+            </div>
+          </div>
+          <div class="about__feature">
+            <span class="about__feature-icon">✦</span>
+            <div>
+              <h4>Customer First</h4>
+              <p>Your satisfaction is our top priority</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about__stats">
+          @for (stat of stats; track stat.label) {
+            <div class="about__stat">
+              <span class="about__stat-number">{{ stat.number }}</span>
+              <span class="about__stat-label">{{ stat.label }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

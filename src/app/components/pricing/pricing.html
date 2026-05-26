@@ -1,0 +1,50 @@
+<section class="pricing section" id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <span class="pricing__label">Our Plans</span>
+      <h2>Transparent <span class="text-gold">Pricing</span></h2>
+      <p class="section-subtitle">
+        Quality tailoring at competitive prices. Choose the plan that fits your needs.
+      </p>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="pricing__grid">
+      @for (plan of plans; track plan.name; let i = $index) {
+        <div class="pricing__card reveal" [class.popular]="plan.popular"
+          [class]="'reveal-delay-' + (i + 1)" [id]="'pricing-' + plan.name.toLowerCase()">
+
+          @if (plan.popular) {
+            <div class="pricing__ribbon">Most Popular</div>
+          }
+
+          <div class="pricing__card-header">
+            <h3 class="pricing__plan-name">{{ plan.name }}</h3>
+            <p class="pricing__plan-desc">{{ plan.description }}</p>
+          </div>
+
+          <div class="pricing__card-price">
+            <span class="pricing__amount">{{ plan.price }}</span>
+            <span class="pricing__period">{{ plan.period }}</span>
+          </div>
+
+          <ul class="pricing__features">
+            @for (feature of plan.features; track feature) {
+              <li class="pricing__feature">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                {{ feature }}
+              </li>
+            }
+          </ul>
+
+          <button class="pricing__cta" [class.primary]="plan.popular"
+            (click)="scrollToBooking()" [id]="'pricing-cta-' + plan.name.toLowerCase()">
+            {{ plan.cta }}
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</section>

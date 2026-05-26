@@ -1,0 +1,113 @@
+// ============================================
+// Royal Stitch — Design Tokens
+// Premium Luxury Tailor Shop
+// ============================================
+
+:root {
+  // === Colors: Light Mode ===
+  --color-primary: #1B2A4A;
+  --color-primary-light: #2D4A7A;
+  --color-primary-dark: #0F1A2E;
+  --color-accent: #C9A84C;
+  --color-accent-light: #E8D5A3;
+  --color-accent-dark: #A68B3C;
+  --color-bg: #FDFBF7;
+  --color-bg-alt: #F5F0E8;
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #F9F6F0;
+  --color-text: #1A1A2E;
+  --color-text-secondary: #4A4A5A;
+  --color-text-muted: #6B7280;
+  --color-border: #E5E1D8;
+  --color-border-light: #F0ECE3;
+  --color-success: #10B981;
+  --color-error: #EF4444;
+  --color-warning: #F59E0B;
+
+  // === Gradients ===
+  --gradient-primary: linear-gradient(135deg, #1B2A4A 0%, #2D4A7A 100%);
+  --gradient-accent: linear-gradient(135deg, #C9A84C 0%, #E8D5A3 50%, #C9A84C 100%);
+  --gradient-gold: linear-gradient(135deg, #C9A84C 0%, #D4B85C 50%, #E8D5A3 100%);
+  --gradient-hero: linear-gradient(135deg, rgba(27, 42, 74, 0.92) 0%, rgba(27, 42, 74, 0.7) 100%);
+  --gradient-dark: linear-gradient(180deg, #0D1117 0%, #161B22 100%);
+
+  // === Shadows ===
+  --shadow-sm: 0 1px 3px rgba(27, 42, 74, 0.06);
+  --shadow-md: 0 4px 16px rgba(27, 42, 74, 0.08);
+  --shadow-lg: 0 8px 32px rgba(27, 42, 74, 0.12);
+  --shadow-xl: 0 16px 48px rgba(27, 42, 74, 0.16);
+  --shadow-gold: 0 4px 24px rgba(201, 168, 76, 0.25);
+  --shadow-card: 0 2px 12px rgba(27, 42, 74, 0.06);
+  --shadow-card-hover: 0 8px 32px rgba(27, 42, 74, 0.14);
+
+  // === Spacing ===
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+  --space-5xl: 8rem;
+
+  // === Border Radius ===
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  // === Z-Index ===
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal-backdrop: 300;
+  --z-modal: 400;
+  --z-tooltip: 500;
+  --z-whatsapp: 600;
+
+  // === Transitions ===
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  --transition-spring: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  // === Container ===
+  --container-max: 1240px;
+  --container-padding: 1.5rem;
+
+  // === Navbar ===
+  --navbar-height: 80px;
+}
+
+// ============================================
+// Dark Mode
+// ============================================
+[data-theme="dark"] {
+  --color-primary: #C9A84C;
+  --color-primary-light: #E8D5A3;
+  --color-primary-dark: #A68B3C;
+  --color-accent: #E8D5A3;
+  --color-accent-light: #F5ECDA;
+  --color-accent-dark: #C9A84C;
+  --color-bg: #0D1117;
+  --color-bg-alt: #161B22;
+  --color-surface: #1C2333;
+  --color-surface-hover: #242D3D;
+  --color-text: #E6E6E6;
+  --color-text-secondary: #B0B0B0;
+  --color-text-muted: #8B949E;
+  --color-border: #30363D;
+  --color-border-light: #21262D;
+
+  --gradient-primary: linear-gradient(135deg, #C9A84C 0%, #E8D5A3 100%);
+  --gradient-hero: linear-gradient(135deg, rgba(13, 17, 23, 0.92) 0%, rgba(13, 17, 23, 0.7) 100%);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.5);
+  --shadow-gold: 0 4px 24px rgba(201, 168, 76, 0.15);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.2);
+  --shadow-card-hover: 0 8px 32px rgba(0, 0, 0, 0.4);
+}

@@ -1,0 +1,206 @@
+@use '../../../styles/mixins' as m;
+
+.gallery {
+  background: var(--color-bg);
+
+  &__label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--color-accent);
+    font-weight: 600;
+    display: block;
+    margin-bottom: var(--space-sm);
+  }
+
+  &__filters {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-2xl);
+    flex-wrap: wrap;
+  }
+
+  &__filter-btn {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.6rem 1.5rem;
+    border-radius: var(--radius-full);
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-light);
+    cursor: pointer;
+    transition: all var(--transition-base);
+
+    &:hover {
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
+    &.active {
+      background: var(--gradient-gold);
+      color: var(--color-primary-dark);
+      border-color: transparent;
+      box-shadow: var(--shadow-gold);
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+
+    @include m.tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include m.mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__item {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 3 / 4;
+
+    &-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+
+    &-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(27, 42, 74, 0.9) 100%);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--space-xl);
+    }
+
+    &:hover {
+      .gallery__item-image {
+        transform: scale(1.08);
+      }
+
+      .gallery__item-overlay {
+        opacity: 1;
+      }
+    }
+
+    &-info {
+      h4 {
+        font-family: 'Playfair Display', serif;
+        color: #fff;
+        font-size: 1.2rem;
+        margin-bottom: 4px;
+      }
+    }
+
+    &-category {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.8rem;
+      color: var(--color-accent);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    &-zoom {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      width: 56px;
+      height: 56px;
+      background: rgba(201, 168, 76, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primary-dark);
+      opacity: 0;
+      transition: all var(--transition-base);
+    }
+
+    &:hover &-zoom {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  // Lightbox
+  &__lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-xl);
+    animation: fadeIn 0.3s ease;
+
+    &-close {
+      position: absolute;
+      top: var(--space-xl);
+      right: var(--space-xl);
+      color: white;
+      z-index: 10;
+      padding: var(--space-sm);
+      transition: transform var(--transition-fast);
+
+      &:hover {
+        transform: rotate(90deg);
+      }
+    }
+
+    &-content {
+      max-width: 800px;
+      max-height: 85vh;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+      animation: scaleIn 0.3s ease;
+
+      img {
+        width: 100%;
+        max-height: 70vh;
+        object-fit: cover;
+      }
+    }
+
+    &-info {
+      background: var(--color-surface);
+      padding: var(--space-lg) var(--space-xl);
+
+      h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem;
+        color: var(--color-text);
+        margin-bottom: 4px;
+      }
+
+      span {
+        font-family: 'Outfit', sans-serif;
+        font-size: 0.8rem;
+        color: var(--color-accent);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -1,0 +1,22 @@
+<section class="why-choose section" id="why-choose">
+  <div class="container">
+    <div class="section-header">
+      <span class="why-choose__label">Our Advantages</span>
+      <h2>Why Choose <span class="text-gold">Royal Stitch</span></h2>
+      <p class="section-subtitle">
+        We go beyond ordinary tailoring. Here's what sets us apart from the rest.
+      </p>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="why-choose__grid">
+      @for (feature of features; track feature.title; let i = $index) {
+        <div class="why-choose__card reveal" [class]="'reveal-delay-' + (i + 1)">
+          <div class="why-choose__card-icon">{{ feature.icon }}</div>
+          <h3 class="why-choose__card-title">{{ feature.title }}</h3>
+          <p class="why-choose__card-desc">{{ feature.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

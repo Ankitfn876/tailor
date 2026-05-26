@@ -1,0 +1,31 @@
+// ============================================
+// Royal Stitch — Global Styles
+// Premium Tailor Shop Website
+// ============================================
+
+@use 'styles/variables';
+@use 'styles/reset';
+@use 'styles/typography';
+@use 'styles/mixins';
+@use 'styles/animations';
+
+// Global utility classes
+.container {
+  @include mixins.container;
+}
+
+.section {
+  @include mixins.section-padding;
+}
+
+.section-header {
+  @include mixins.section-heading;
+}
+
+.btn-primary {
+  @include mixins.button-primary;
+}
+
+.btn-outline {
+  @include mixins.button-outline;
+}
